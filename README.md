@@ -10,6 +10,7 @@ OpenDesk streams one machine's screen to another and sends mouse and keyboard in
 | System | Version 1.0.0 |
 |--------|---------------|
 | Ubuntu 26.04 or newer, 64-bit | [opendesk_1.0.0_amd64.deb](https://github.com/isheikh03/OpenDesk/releases/download/v1.0.0/opendesk_1.0.0_amd64.deb) |
+| Ubuntu 24.04, 64-bit | [opendesk_1.0.0_amd64_ubuntu24.04.deb](https://github.com/isheikh03/OpenDesk/releases/download/v1.0.0/opendesk_1.0.0_amd64_ubuntu24.04.deb) |
 | Windows, 64-bit | [OpenDesk-1.0.0-x86_64.exe](https://github.com/isheikh03/OpenDesk/releases/download/v1.0.0/OpenDesk-1.0.0-x86_64.exe) |
 
 [All versions](https://github.com/isheikh03/OpenDesk/releases) · [Checksums](https://github.com/isheikh03/OpenDesk/releases/download/v1.0.0/SHA256SUMS)
@@ -266,8 +267,8 @@ packaging/build-windows.sh
 ### Publishing a version
 
 1. Set the new version in `Cargo.toml`, update the links under [Download](#download), and commit.
-2. Build both packages as above and test them.
-3. On the `downloads` branch, add a folder named after the version, such as `1.0.1`, with the `.deb`, the `.exe`, their `SHA256SUMS`, and `NOTES.md` with what changed. Push it.
+2. Build the packages as above and test them. Build the `.deb` a second time on Ubuntu 24.04, for example in a container, and add `_ubuntu24.04` to the end of its name.
+3. On the `downloads` branch, add a folder named after the version, such as `1.0.1`, with both `.deb` files, the `.exe`, their `SHA256SUMS`, and `NOTES.md` with what changed. Push it.
 4. Tag the commit from step 1 and push the tag: `git tag -a v1.0.1 -m "OpenDesk 1.0.1"`, then `git push origin v1.0.1`.
 
 GitHub then checks the files against their checksums and publishes the release with them.
