@@ -3,13 +3,22 @@
 An open-source remote desktop application for Windows and Linux, inspired by AnyDesk.
 OpenDesk streams one machine's screen to another and sends mouse and keyboard input back.
 
+## Download
+
+| System | Version 1.0.0 |
+|--------|---------------|
+| Ubuntu 26.04 or newer, 64-bit | [opendesk_1.0.0_amd64.deb](https://github.com/isheikh03/OpenDesk/releases/download/v1.0.0/opendesk_1.0.0_amd64.deb) |
+| Windows, 64-bit | [OpenDesk-1.0.0-x86_64.exe](https://github.com/isheikh03/OpenDesk/releases/download/v1.0.0/OpenDesk-1.0.0-x86_64.exe) |
+
+[All versions](https://github.com/isheikh03/OpenDesk/releases) · [Checksums](https://github.com/isheikh03/OpenDesk/releases/download/v1.0.0/SHA256SUMS)
+
 ## Using OpenDesk
 
 OpenDesk lets you see and control another computer on your own network. There's no server, no account and no internet connection involved.
 
 ### Install
 
-Install `opendesk_<version>_amd64.deb` on **both** computers by opening it in your software installer. Then sign out and back in once, so that remote control is allowed. OpenDesk appears in your applications menu.
+On Linux, install `opendesk_<version>_amd64.deb` by opening it in your software installer. Then sign out and back in once, so that remote control is allowed. OpenDesk appears in your applications menu.
 
 If you're building the package yourself, see [Building the installer](#building-the-installer).
 
@@ -251,6 +260,17 @@ This cross-compiles on Linux and creates `dist/windows/OpenDesk-<version>-x86_64
 ```bash
 packaging/build-windows.sh
 ```
+
+### Publishing a version
+
+1. Set the new version in `Cargo.toml`, update the links under [Download](#download), and commit.
+2. Build both packages as above and test them.
+3. On the `downloads` branch, add a folder named after the version, such as `1.0.1`, with the `.deb`, the `.exe`, their `SHA256SUMS`, and `NOTES.md` with what changed. Push it.
+4. Tag the commit from step 1 and push the tag: `git tag -a v1.0.1 -m "OpenDesk 1.0.1"`, then `git push origin v1.0.1`.
+
+GitHub then checks the files against their checksums and publishes the release with them.
+
+### Comparing the codecs
 
 To compare the codecs on this machine, with no display or network involved:
 

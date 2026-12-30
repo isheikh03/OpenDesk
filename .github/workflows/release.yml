@@ -1,0 +1,32 @@
+# Publishes a release when a version tag such as v1.0.0 is pushed.
+#
+# The files come from the "downloads" branch, from the folder named after the version, so
+# what people download is exactly what was tested. Nothing is built here.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: downloads
+          persist-credentials: false
+      - name: Check the files and publish them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          cd "$version"
+          sha256sum --check --strict SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" ./*.deb ./*.exe SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "OpenDesk $version" --notes-file NOTES.md
