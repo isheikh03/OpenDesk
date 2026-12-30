@@ -5,9 +5,10 @@ The first version of OpenDesk: see and control another computer on your own netw
 | System | File |
 |--------|------|
 | Ubuntu 26.04 or newer, 64-bit | `opendesk_1.0.0_amd64.deb` |
+| Ubuntu 24.04, 64-bit | `opendesk_1.0.0_amd64_ubuntu24.04.deb` |
 | Windows, 64-bit | `OpenDesk-1.0.0-x86_64.exe` |
 
-**Linux:** open the `.deb` in your software installer, then sign out and back in once so that remote control is allowed. It doesn't install on older systems such as Ubuntu 24.04. There, build it from the source.
+**Linux:** open the `.deb` in your software installer, then sign out and back in once so that remote control is allowed. On systems older than Ubuntu 24.04, build it from the source.
 
 **Windows:** there's nothing to install, just run the `.exe`. The program isn't signed, so Windows may warn about it. Choose **More info**, then **Run anyway**. To let others connect to that computer, press **Allow through firewall** in OpenDesk.
 
@@ -27,4 +28,4 @@ Both computers need OpenDesk open and must be on the same network.
 - Windows doesn't allow remote control of programs running as administrator, or of the UAC and lock screens.
 - The encryption hasn't had an independent review. Only accept requests that you're expecting.
 
-`SHA256SUMS` has the checksums of both files.
+`SHA256SUMS` has the checksums of all the files.

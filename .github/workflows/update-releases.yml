@@ -1,0 +1,46 @@
+# Brings releases that already exist in line with this branch, after each push to it:
+# files that a release doesn't have yet are added, and its notes and checksums updated.
+# Files already published are never replaced. New releases are made by the workflow on the
+# main branch, when a version tag is pushed.
+name: Update releases
+
+on:
+  push:
+    branches: [downloads]
+
+permissions:
+  contents: write
+
+concurrency: update-releases
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the files and add what's missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for folder in [0-9]*/; do
+            tag="v${folder%/}"
+            if ! published=$(gh release view "$tag" --json assets --jq '.assets[].name'); then
+              echo "$tag has no release yet"
+              continue
+            fi
+            (
+              cd "$folder"
+              sha256sum --check --strict SHA256SUMS
+              for file in *.deb *.exe; do
+                if ! grep -qxF -- "$file" <<<"$published"; then
+                  gh release upload "$tag" "$file"
+                fi
+              done
+              gh release upload "$tag" SHA256SUMS --clobber
+              gh release edit "$tag" --notes-file NOTES.md
+            )
+          done
