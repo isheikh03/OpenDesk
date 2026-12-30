@@ -3,7 +3,7 @@
 An open-source remote desktop application for Windows and Linux, inspired by AnyDesk.
 OpenDesk streams one machine's screen to another and sends mouse and keyboard input back.
 
-![An OpenDesk session: the other computer's desktop fills the window, under a toolbar with Chat, Files, Full screen and Disconnect](docs/images/session.jpg)
+![OpenDesk on your computer shows the screen of another computer. Your mouse and keyboard control it, and files can be copied both ways.](docs/images/overview.png)
 
 ## Download
 
