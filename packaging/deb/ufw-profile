@@ -1,0 +1,4 @@
+[OpenDesk]
+title=OpenDesk
+description=Control another computer on your network with an ID and passcode
+ports=47100/tcp|47101/udp

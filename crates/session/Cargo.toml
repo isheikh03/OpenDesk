@@ -1,0 +1,15 @@
+[package]
+name = "opendesk-session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+arboard = { version = "3", default-features = false }
+dirs = "7"
+opendesk-capture.workspace = true
+opendesk-codec.workspace = true
+opendesk-input.workspace = true
+opendesk-transport.workspace = true
+winit = "0.30"

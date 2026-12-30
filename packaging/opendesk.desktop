@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OpenDesk
+GenericName=Remote Desktop
+Comment=Control another computer on your network with an ID and passcode
+Exec=opendesk
+Icon=opendesk
+StartupWMClass=opendesk
+Terminal=false
+Categories=Network;RemoteAccess;
+Keywords=remote;desktop;screen;share;control;

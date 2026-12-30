@@ -1,0 +1,31 @@
+[package]
+name = "opendesk-capture"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+opendesk-input.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Portal + PipeWire for Wayland; pure-Rust X11 client for X11 sessions.
+ashpd = { version = "0.13", features = ["screencast"] }
+futures-util = { version = "0.3", default-features = false }
+pipewire = "0.10"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+x11rb = "0.14"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Power",
+] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+tokio = { version = "1", features = ["rt", "time"] }

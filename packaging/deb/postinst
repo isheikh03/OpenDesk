@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    # Apply the input permission without needing a restart.
+    modprobe uinput 2>/dev/null || true
+    if command -v udevadm >/dev/null 2>&1; then
+        udevadm control --reload-rules 2>/dev/null || true
+        udevadm trigger --name-match=uinput 2>/dev/null || true
+    fi
+    # If a firewall is on, let OpenDesk through, from private networks only.
+    if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q "Status: active"; then
+        for network in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16; do
+            ufw allow from "$network" to any app OpenDesk >/dev/null 2>&1 || true
+        done
+    fi
+fi
+exit 0

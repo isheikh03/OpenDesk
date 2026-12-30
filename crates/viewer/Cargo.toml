@@ -1,0 +1,17 @@
+[package]
+name = "opendesk-viewer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+ctrlc = "3"
+opendesk-capture.workspace = true
+opendesk-codec.workspace = true
+opendesk-input.workspace = true
+opendesk-session.workspace = true
+opendesk-transport.workspace = true
+pixels = "0.17"
+winit = "0.30"
