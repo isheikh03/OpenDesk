@@ -13,7 +13,7 @@ Install `opendesk_<version>_amd64.deb` on **both** computers by opening it in yo
 
 If you're building the package yourself, see [Building the installer](#building-the-installer).
 
-**On Windows**, there's nothing to install: run `OpenDesk-<version>-x86_64.exe`. Windows may warn about an unrecognised app because the program isn't signed, in which case choose **More info**, then **Run anyway**. To let other computers connect to it, press **Allow through firewall** in OpenDesk and answer Yes to the Windows prompt. This needs administrator permission once per copy of the program, and only allows this program on the local network. Connecting out from Windows doesn't need it. The Windows version hasn't yet been tested on real Windows.
+**On Windows**, there's nothing to install: run `OpenDesk-<version>-x86_64.exe`. Windows may warn about an unrecognised app because the program isn't signed, in which case choose **More info**, then **Run anyway**. To let other computers connect to it, press **Allow through firewall** in OpenDesk and answer Yes to the Windows prompt. This needs administrator permission once per copy of the program, and only allows this program on the local network. Connecting out from Windows doesn't need it. Connections between Linux and Windows have been tested on real computers in both directions.
 
 ### Connect
 
@@ -140,7 +140,7 @@ Each platform-dependent piece is a trait. Each OS has its own implementation, se
 |---------|---------|-------|
 | Linux, Wayland | xdg-desktop-portal ScreenCast + PipeWire | The desktop asks which screen to share when a viewer connects. The cursor is included. |
 | Linux, X11 | Core `GetImage` via `x11rb` | No prompt. The cursor is not drawn yet. |
-| Windows | DXGI Desktop Duplication | Primary monitor only. Not run yet; so far only type-checked from Linux. |
+| Windows | DXGI Desktop Duplication | Primary monitor only. |
 
 The backend is chosen automatically. A session counts as Wayland if `WAYLAND_DISPLAY` is set or `XDG_SESSION_TYPE=wayland`.
 
@@ -463,7 +463,7 @@ Two safeguards exist today. Input stays off until the host has approved sharing,
 - The viewer shows both its local cursor and the remote one in the picture, slightly apart because of latency.
 - On Windows, injection can't reach elevated apps or the UAC and lock screens.
 - The desktop app must be open to receive connections, and Wayland's own screen-sharing prompt appears for each session.
-- The Windows version is a single unsigned program with no installer, and hasn't been run on real Windows yet. Windows blocks remote input into apps running as administrator and on UAC and lock screens.
+- The Windows version is a single unsigned program with no installer. Windows blocks remote input into apps running as administrator and on UAC and lock screens.
 
 ## License
 
